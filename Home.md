@@ -1,13 +1,8 @@
-Welcome to the RoguePyUI wiki!
+Welcome to the RoguePy wiki!
 
-### RoguePyUI
-Main class. Represents the entire root libtcod console.
-
-
-### View
-Represents a screen and a number of sorted (and therefore stackable) UI elements.
-Likely 1 - 1 with game state
-
-### Element
-An item to be drawn to the screen.
+### RoguePy
+Main Package include this to get at the goods. Includes sub-packages:
+- [[State]]
+- [[Input]]
+- [[UI]]
 
