@@ -6,3 +6,14 @@ Additionally, no assumptions should be made about how the data is stored. Terrai
 Actually, perhaps there should be a per-tile vs. rectangle rendering option. That way, as in the example above, the World object could simply return the rectangle that needs to be rendered. This would also allow for rendering optimizations without requiring them.
 
 It seems a bit wrong to have rendering logic in the World object, though... Perhaps the default Map element could be generic (i.e., make no assumptions about data storage), while prototype-specific sub-classes could be derived, and be more efficient by taking advantage of the data structuring in World. This would couple derived Map elements to World's data structure, but that seems preferable to having render logic in the World object.
+
+# Events
+An event system on game objects (e.g., entities, items) will allow bind-and-forget View elements, that automatically update themselves when the game objects change their state, as well as potentially making complex inter-object interactions more easy to manage.
+
+A simple implementation would have game objects explicitly raise events, e.g., a `trigger('eventName')` method. The object itself should expose enough properties that the listener can get all the information it needs. Or perhaps some events will require more information than just a string constant - experimentation will be necessary here. "Listeners" can simply be callbacks, rather than a class or interface, due to Python's flexibility. There are some issues, however.
+
+One is performance. In rogue-likes with tons of items (e.g., Dwarf Fortress, Cataclysm), simply having a ton of items around can degrade performance. Having every object potentially firing a large number of events to a large number of listeners could be a disaster. For that reason, it would be best if "event generators" could be implemented on a case-by-case basis for game objects. This would either be through base classes (if Python supports multiple inheritance), traits (if Python has those), or whatever the Pythonic way of handling such things is. Also, event triggering should be very quick if the object has no listeners.
+
+Another is possible sequence errors. (I can't think of a concrete example, but I've definitely ran into situations where, if a listener responds to an event by altering its state or the listenee's state, wonky behaviour can result.)
+
+Finally, Python's callback implementation needs investigation. In most languages it's not enough to provide a method as a callback (e.g., `this.doTheThing`), because in addition to knowing what method, you also need an object reference. Since Python allows `self.doTheThing`, under the hood it must be storing an object reference. If that object reference can prevent objects from being garbage-collected, careful binding / unbinding will be necessary to prevent memory leaks.
