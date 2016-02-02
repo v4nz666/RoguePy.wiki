@@ -4,6 +4,7 @@ Currently "cells" are rendered, one at a time, with one cell being the stored fo
 Additionally, no assumptions should be made about how the data is stored. Terrain data will likely be a bitmap, but Entity and Item data may, for example, be stored in spatially partitioned lists. Because the latter would be inefficient to poll on a tile-by-tile basis, before rendering the World should be called telling it the region (x, y, w, h) that will be getting rendered. This will allow, e.g., in the case of spatially partitioned lists, a single rectangle query rather than many cell queries, with the results being stored in a bitmap... and returned in the per-tile queries that follow.
 
 Actually, perhaps there should be a per-tile vs. rectangle rendering option. That way, as in the example above, the World object could simply return the rectangle that needs to be rendered. This would also allow for rendering optimizations without requiring them.
+>sounds like per-tile would just be calling getBmp, or whatever it is, with no params, and getting the default `0, 0, self.w, self.h`... right?
 
 It seems a bit wrong to have rendering logic in the World object, though... Perhaps the default Map element could be generic (i.e., make no assumptions about data storage), while prototype-specific sub-classes could be derived, and be more efficient by taking advantage of the data structuring in World. This would couple derived Map elements to World's data structure, but that seems preferable to having render logic in the World object.
 
@@ -17,3 +18,5 @@ One is performance. In rogue-likes with tons of items (e.g., Dwarf Fortress, Cat
 Another is possible sequence errors. (I can't think of a concrete example, but I've definitely ran into situations where, if a listener responds to an event by altering its state or the listenee's state, wonky behaviour can result.)
 
 Finally, Python's callback implementation needs investigation. In most languages it's not enough to provide a method as a callback (e.g., `this.doTheThing`), because in addition to knowing what method, you also need an object reference. Since Python allows `self.doTheThing`, under the hood it must be storing an object reference. If that object reference can prevent objects from being garbage-collected, careful binding / unbinding will be necessary to prevent memory leaks.
+
+>check out https://www.huyng.com/posts/python-performance-analysis#wheres-the-memory-leak. This whole page is pretty helpful.
