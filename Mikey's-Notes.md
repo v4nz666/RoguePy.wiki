@@ -22,4 +22,4 @@ Finally, Python's callback implementation needs investigation. In most languages
 >check out https://www.huyng.com/posts/python-performance-analysis#wheres-the-memory-leak. This whole page is pretty helpful.
 
 # Q's
-* What is the purpose of keys in the dictionary passed to `View.setInputs()`?
+* What is the purpose of keys in the dictionary passed to `View.setInputs()`? Also the 'char' / 'ch' thing for each input (in the demos it's 'ch', in the method doc-comment thing it's 'char').
