@@ -20,3 +20,6 @@ Another is possible sequence errors. (I can't think of a concrete example, but I
 Finally, Python's callback implementation needs investigation. In most languages it's not enough to provide a method as a callback (e.g., `this.doTheThing`), because in addition to knowing what method, you also need an object reference. Since Python allows `self.doTheThing`, under the hood it must be storing an object reference. If that object reference can prevent objects from being garbage-collected, careful binding / unbinding will be necessary to prevent memory leaks.
 
 >check out https://www.huyng.com/posts/python-performance-analysis#wheres-the-memory-leak. This whole page is pretty helpful.
+
+# Q's
+* What is the purpose of keys in the dictionary passed to `View.setInputs()`?
