@@ -26,6 +26,7 @@ The standard movements keys (numpad and arrows) will be the same in most games, 
 
 Thought will need to be given on how to handle differing input contexts. For example, the player moves around using the numpad keys. But if they hit `[;]` to enter "look at / examine" mode, then those keys now map to moving around a target reticule. This might be managed by having different states (sub-states), which have map rendering in common, but the "look at" mode will also have a text element that describes the cell that you're currently looking at.
 
-# Q's / TODO
+# Q's / TODO / Jots
 * What is the purpose of keys in the dictionary passed to `View.setInputs()`? Also the 'char' / 'ch' thing for each input (in the demos it's 'ch', in the method doc-comment thing it's 'char').
 * It might be nice if states could be bound directly to inputs, e.g. `'fn' : 'inventory'`.
+* Current Map implementation in dev.MT (https://github.com/v4nz666/RoguePy/commit/bf27d7dfd8017b5f0cf19bfb6dca9f8aee0e9c78) explicitly enforces one Entity per-cell. (It also handles Entity movement in a haphazard, exposed way that would make it easy to accidentally orphan Entities.) Some games may allow multiple entities per cell, and have rules about what is allowed (e.g., one large and one small creature may be allowed, but two large creatures may not). Engine-level code should allow these scenarios with sane defaults, and an obvious app-space location to specify custom handling rules.
