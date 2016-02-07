@@ -23,3 +23,8 @@ Finally, Python's callback implementation needs investigation. In most languages
 
 # Q's
 * What is the purpose of keys in the dictionary passed to `View.setInputs()`? Also the 'char' / 'ch' thing for each input (in the demos it's 'ch', in the method doc-comment thing it's 'char').
+
+# Input
+The standard movements keys (numpad and arrows) will be the same in most games, so they should be easily mapped to a function which receives (dx, dy) as parameters.
+
+Thought will need to be given on how to handle differing input contexts. For example, the player moves around using the numpad keys. But if they hit [;] to enter "look at / examine" mode, then those keys now map to moving around a target reticule. This might be managed by having different states (sub-states), which have map rendering in common, but the "look at" mode will also have a text element that describes the cell that you're currently looking at.
