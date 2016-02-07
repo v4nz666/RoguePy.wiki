@@ -29,3 +29,4 @@ Thought will need to be given on how to handle differing input contexts. For exa
 # Q's / TODO
 * What is the purpose of keys in the dictionary passed to `View.setInputs()`? Also the 'char' / 'ch' thing for each input (in the demos it's 'ch', in the method doc-comment thing it's 'char').
 * Movement in simple test is extremely laggy... find out what's going on.
+* It might be nice if states could be bound directly to inputs, e.g. `'fn' : 'inventory'`.
